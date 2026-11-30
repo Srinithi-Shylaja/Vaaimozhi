@@ -11,8 +11,15 @@ A voice-first witness for spoken agreements between two people in Tamil Nadu, su
 6. The record is saved on the phone. Later, ask the mic: "என் அட்வான்ஸ் எவ்வளவு மீதி?", "நோட்டீஸ் எத்தனை நாள்?", "கடைசி பேச்சைச் சொல்லு", or "இந்த மாசம் ஆயிரம் பிடிச்சாங்க".
 
 ## Run it
-It is a single file with no build step and no API keys.
-- Open `index.html` in Chrome on Android, ideally from GitHub Pages (HTTPS) so the microphone permission works smoothly.
+No build step and no API keys. Files: `index.html`, `style.css`, `app.js`.
+
+**With Docker (one command):**
+```
+docker compose up --build
+```
+Then open http://localhost:3000. The app starts without a `.env` file (see `.env.example`).
+
+**Without Docker:** open the GitHub Pages link in Chrome on Android (HTTPS lets the microphone work). Over plain http on a non-localhost address the browser blocks the mic, so the app switches to demo mode automatically.
 - Tap the mic. Tap "டெமோ: ஆன்" to use scripted Tamil utterances when Wi-Fi or speech recognition is poor.
 - Everything is stored in the browser's localStorage. No audio leaves the device.
 
